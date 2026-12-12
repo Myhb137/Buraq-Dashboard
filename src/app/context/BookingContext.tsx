@@ -23,6 +23,7 @@ import {
 } from '../utils/bookingStatus';
 import {
   DEFAULT_BOOKINGS_LIMIT,
+  MAX_BOOKINGS_LIMIT,
   type GetBookingsParams,
 } from '../utils/bookingQuery';
 import { trimApiEnum } from '../constants/bookingApiEnums';
@@ -141,7 +142,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           : offerService.getDashboardOffers(tenant, []) as Promise<any[]>,
         // Fetch admins list only for super admin – used to resolve agency names per offer
         isSuperAdmin(role)
-          ? adminService.getAllAdmins({ limit: 200, offset: 0 }).catch(() => []) as Promise<any[]>
+          ? adminService.getAllAdmins({ limit: MAX_BOOKINGS_LIMIT, offset: 0 }).catch(() => []) as Promise<any[]>
           : Promise.resolve([]),
       ]);
 

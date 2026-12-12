@@ -153,7 +153,7 @@ export function Analytics() {
       change: stats?.bookingsChange || '+0%',
       trend: (stats?.bookingsChange || '').startsWith('-') ? 'down' : 'up',
       icon: People,
-      gradient: 'from-blue-600 to-indigo-600',
+      gradient: 'from-violet-600 to-purple-600',
     },
     {
       id: 3,

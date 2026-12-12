@@ -158,10 +158,10 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
     }
   };
 
-  const fieldClass = `w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${isRTL ? 'text-right' : 'text-left'}`;
+  const fieldClass = `w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all ${isRTL ? 'text-right' : 'text-left'}`;
   const labelClass = `block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`;
   const iconInputClass = (side: 'left' | 'right' = 'left') => {
-    const base = 'w-full py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all';
+    const base = 'w-full py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all';
     return isRTL
       ? `${base} pr-11 pl-4 text-right`
       : `${base} pl-11 pr-4 text-left`;
@@ -183,7 +183,7 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
         dir={isRTL ? 'rtl' : 'ltr'}
       >
         {/* Header */}
-        <div className={`flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-indigo-600 ${isRTL ? 'flex-row-reverse' : ''}`}>
+        <div className={`flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-violet-600 to-purple-600 ${isRTL ? 'flex-row-reverse' : ''}`}>
           <h2 className="text-2xl font-bold text-white">
             {offer ? m.editTitle : m.createTitle}
           </h2>
@@ -202,9 +202,9 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
           <div className="space-y-6">
 
             {/* Basic Information */}
-            <div className="bg-blue-50/50 rounded-2xl p-6 border border-blue-100">
+            <div className="bg-violet-50/50 rounded-2xl p-6 border border-violet-100">
               <h3 className={`text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                <Info className="text-blue-600" />
+                <Info className="text-violet-600" />
                 {m.basicInfo}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -302,7 +302,7 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
               <input
                 type="file"
                 accept="image/*"
-                className={`${fieldClass} file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 mb-2`}
+                className={`${fieldClass} file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-violet-50 file:text-violet-700 mb-2`}
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (file) {
@@ -346,7 +346,7 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
                 <label className="block text-sm font-medium text-gray-700">{m.highlights}</label>
                 <motion.button type="button" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
                   onClick={() => setFormData({ ...formData, highlights: [...formData.highlights, ''] })}
-                  className={`flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  className={`flex items-center gap-1 px-3 py-1.5 bg-violet-600 text-white text-sm rounded-lg hover:bg-violet-700 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <Add className="text-lg" />{m.addHighlight}
                 </motion.button>
               </div>
@@ -359,7 +359,7 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
                         setFormData({ ...formData, highlights: nh });
                       }}
                       placeholder={`${m.highlightPlaceholder} ${index + 1}`}
-                      className={`flex-1 px-4 py-2 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${isRTL ? 'text-right' : 'text-left'}`} />
+                      className={`flex-1 px-4 py-2 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all ${isRTL ? 'text-right' : 'text-left'}`} />
                     {formData.highlights.length > 1 && (
                       <motion.button type="button" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}
                         onClick={() => setFormData({ ...formData, highlights: formData.highlights.filter((_: any, i: number) => i !== index) })}
@@ -389,7 +389,7 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
                           : [...formData.inclusions, item.id];
                         setFormData({ ...formData, inclusions: newInc });
                       }}
-                      className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${isSelected ? 'border-blue-600 bg-blue-50 text-blue-600' : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'}`}>
+                      className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${isSelected ? 'border-violet-600 bg-violet-50 text-violet-600' : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'}`}>
                       <Icon className="text-2xl" />
                       <span className="text-sm font-medium">{item.label}</span>
                     </motion.button>
@@ -407,7 +407,7 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
                     ...formData,
                     itinerary: [...formData.itinerary, { day: formData.itinerary.length + 1, title: '', description: '' }]
                   })}
-                  className={`flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  className={`flex items-center gap-1 px-3 py-1.5 bg-violet-600 text-white text-sm rounded-lg hover:bg-violet-700 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <Add className="text-lg" />{m.addDay}
                 </motion.button>
               </div>
@@ -424,14 +424,14 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
                           setFormData({ ...formData, itinerary: ni });
                         }}
                         placeholder={m.dayTitle}
-                        className={`w-full px-4 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${isRTL ? 'text-right' : 'text-left'}`} />
+                        className={`w-full px-4 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all ${isRTL ? 'text-right' : 'text-left'}`} />
                       <textarea value={day.description}
                         onChange={(e) => {
                           const ni = [...formData.itinerary]; ni[index].description = e.target.value;
                           setFormData({ ...formData, itinerary: ni });
                         }}
                         placeholder={m.dayDescription} rows={2}
-                        className={`w-full px-4 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none ${isRTL ? 'text-right' : 'text-left'}`} />
+                        className={`w-full px-4 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all resize-none ${isRTL ? 'text-right' : 'text-left'}`} />
                     </div>
                   </div>
                 ))}
@@ -456,7 +456,7 @@ export function CreateOfferModal({ isOpen, onClose, offer, onSuccess }: CreateOf
           </motion.button>
           <motion.button type="submit" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
             onClick={handleSubmit} disabled={isSubmitting}
-            className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl transition-all font-medium disabled:opacity-50 flex items-center justify-center min-w-[160px]">
+            className="px-6 py-3 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-xl shadow-lg shadow-violet-600/30 hover:shadow-xl transition-all font-medium disabled:opacity-50 flex items-center justify-center min-w-[160px]">
             {isSubmitting ? (
               <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
             ) : offer ? m.updateButton : m.createButton}

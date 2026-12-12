@@ -90,9 +90,9 @@ export function DashboardOverview({ onCreateOffer }: DashboardOverviewProps) {
       change: statsData?.offersChange || '0',
       trend: (statsData?.offersChange || '').startsWith('-') ? 'down' : 'up',
       icon: Inventory2,
-      gradientFrom: 'from-blue-600',
-      gradientTo: 'to-indigo-600',
-      bgGradient: 'from-blue-600 to-indigo-600',
+      gradientFrom: 'from-violet-600',
+      gradientTo: 'to-purple-600',
+      bgGradient: 'from-violet-600 to-purple-600',
     },
     {
       id: 3,

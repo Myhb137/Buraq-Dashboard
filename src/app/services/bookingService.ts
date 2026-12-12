@@ -15,6 +15,12 @@ const BOOKINGS_ENDPOINT = import.meta.env.VITE_API_BOOKINGS_ENDPOINT || '/api/v1
 export type { GetBookingsParams } from '../utils/bookingQuery';
 
 export const bookingService = {
+  /** GET /api/v1/bookings/{id}/payment — current payment state. */
+  getPaymentStatus: async (bookingId: string): Promise<Record<string, unknown>> => {
+    const response = await api.get(`${BOOKINGS_ENDPOINT}/${bookingId}/payment`);
+    return response.data;
+  },
+
   /** GET /api/v1/bookings — Swagger query params only (status, payment_status, limit, offset). */
   getAllBookings: async (params?: GetBookingsParams): Promise<Booking[]> => {
     const response = await api.get(BOOKINGS_ENDPOINT, {

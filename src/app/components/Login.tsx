@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Email, Lock, ArrowForward, Language as LanguageIcon, Check, MarkEmailRead } from '@mui/icons-material';
-import logo from '../../assets/buraq-blue.png';
+import logo from '../../assets/pegasus-mark.png';
 import { authService } from '../services/authService';
 import { useLanguage } from '../context/LanguageContext';
 import { persistLoginEmail, resolveCurrentUserId } from '../utils/tenantScope';
@@ -187,8 +187,8 @@ export function Login({ onLoginSuccess }: LoginProps) {
     }
   };
 
-  const inputClass = `w-full py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 text-gray-900 transition-all placeholder:text-gray-400 font-medium ${isRTL ? 'pr-11 pl-4 text-right' : 'pl-11 pr-4 text-left'}`;
-  const iconClass = `absolute top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-600 transition-colors ${isRTL ? 'right-4' : 'left-4'}`;
+  const inputClass = `w-full py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-violet-500/10 focus:border-violet-500 text-gray-900 transition-all placeholder:text-gray-400 font-medium ${isRTL ? 'pr-11 pl-4 text-right' : 'pl-11 pr-4 text-left'}`;
+  const iconClass = `absolute top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-violet-600 transition-colors ${isRTL ? 'right-4' : 'left-4'}`;
 
   return (
     <div className={`flex min-h-screen bg-white ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
@@ -201,7 +201,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
               onClick={() => setLangMenuOpen((prev) => !prev)}
               className="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors text-sm font-medium text-gray-700"
             >
-              <LanguageIcon fontSize="small" className="text-blue-600" />
+              <LanguageIcon fontSize="small" className="text-violet-600" />
               <span>{languageOptions.find((l) => l.code === language)?.flag}</span>
               <span className="hidden sm:inline">
                 {languageOptions.find((l) => l.code === language)?.label}
@@ -226,7 +226,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                       }}
                       className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 text-sm font-medium transition-colors ${
                         language === option.code
-                          ? 'text-blue-600 bg-blue-50'
+                          ? 'text-violet-600 bg-violet-50'
                           : 'text-gray-700 hover:bg-gray-50'
                       } ${isRTL ? 'flex-row-reverse' : ''}`}
                     >
@@ -235,7 +235,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                         <span>{option.label}</span>
                       </span>
                       {language === option.code && (
-                        <Check fontSize="small" className="text-blue-600 shrink-0" />
+                        <Check fontSize="small" className="text-violet-600 shrink-0" />
                       )}
                     </button>
                   ))}
@@ -270,9 +270,9 @@ export function Login({ onLoginSuccess }: LoginProps) {
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
-              className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-xl text-blue-700 text-sm font-medium flex items-center gap-2"
+              className="mb-4 p-3 bg-violet-50 border border-violet-200 rounded-xl text-violet-700 text-sm font-medium flex items-center gap-2"
             >
-              <div className="w-3.5 h-3.5 border-2 border-blue-400 border-t-blue-700 rounded-full animate-spin shrink-0" />
+              <div className="w-3.5 h-3.5 border-2 border-violet-400 border-t-violet-700 rounded-full animate-spin shrink-0" />
               <span>Server is waking up — this may take up to 30 seconds. Please don't click again.</span>
             </motion.div>
           )}
@@ -361,7 +361,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                     <div className="relative flex items-center justify-center w-5 h-5">
                       <input
                         type="checkbox"
-                        className="peer w-5 h-5 appearance-none rounded border-2 border-gray-300 checked:bg-blue-600 checked:border-blue-600 transition-colors cursor-pointer"
+                        className="peer w-5 h-5 appearance-none rounded border-2 border-gray-300 checked:bg-violet-600 checked:border-violet-600 transition-colors cursor-pointer"
                       />
                       <svg
                         className="absolute w-3 h-3 text-white pointer-events-none opacity-0 peer-checked:opacity-100"
@@ -379,7 +379,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                   </label>
                   <a
                     href="#"
-                    className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+                    className="text-sm font-semibold text-violet-600 hover:text-violet-800 transition-colors"
                   >
                     {t.login.forgotPassword}
                   </a>
@@ -392,7 +392,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                   className={`w-full mt-4 py-4 rounded-xl font-bold shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed group ${
                     isRateLimited
                       ? 'bg-amber-400 text-white shadow-amber-400/30'
-                      : 'bg-blue-600 text-white shadow-blue-600/30 hover:bg-blue-700'
+                      : 'bg-violet-600 text-white shadow-violet-600/30 hover:bg-violet-700'
                   } ${isRTL ? 'flex-row-reverse' : ''}`}
                 >
                   {isLoading ? (
@@ -421,7 +421,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                 dir={isRTL ? 'rtl' : 'ltr'}
               >
                 <div className="text-center mb-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-50 text-blue-600 rounded-full mb-4">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-violet-50 text-violet-600 rounded-full mb-4">
                     <MarkEmailRead fontSize="large" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900">{t.login.otpTitle}</h3>
@@ -461,7 +461,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                   whileTap={{ scale: 0.99 }}
                   type="submit"
                   disabled={isLoading || otpCode.length < 6}
-                  className={`w-full mt-4 py-4 bg-blue-600 text-white rounded-xl font-bold shadow-lg shadow-blue-600/30 hover:bg-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-70 group ${isRTL ? 'flex-row-reverse' : ''}`}
+                  className={`w-full mt-4 py-4 bg-violet-600 text-white rounded-xl font-bold shadow-lg shadow-violet-600/30 hover:bg-violet-700 transition-all flex items-center justify-center gap-2 disabled:opacity-70 group ${isRTL ? 'flex-row-reverse' : ''}`}
                 >
                   {isLoading ? (
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -488,7 +488,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                     type="button"
                     onClick={handleResendOtp}
                     disabled={isLoading || isRateLimited}
-                    className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="text-sm font-semibold text-violet-600 hover:text-violet-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isRateLimited ? `${rateLimitCountdown}s` : t.login.resendOtp}
                   </button>
@@ -499,7 +499,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
 
           <p className="mt-8 text-center text-sm text-gray-500">
             {t.login.trouble}{' '}
-            <a href="#" className="text-blue-600 font-medium hover:underline">
+            <a href="#" className="text-violet-600 font-medium hover:underline">
               {t.login.contactAdmin}
             </a>
           </p>
@@ -528,15 +528,15 @@ export function Login({ onLoginSuccess }: LoginProps) {
             <h2 className="text-5xl font-bold text-white mb-6 leading-tight">
               {language === 'ar' ? (
                 <>
-                  أدِر <span className="text-blue-400">وكالاتك</span> وعروضك العالمية.
+                  أدِر <span className="text-violet-400">وكالاتك</span> وعروضك العالمية.
                 </>
               ) : language === 'fr' ? (
                 <>
-                  Gérez vos <span className="text-blue-400">agences</span> et offres mondiales.
+                  Gérez vos <span className="text-violet-400">agences</span> et offres mondiales.
                 </>
               ) : (
                 <>
-                  Manage your <span className="text-blue-400">agencies</span> <br />
+                  Manage your <span className="text-violet-400">agencies</span> <br />
                   and global offers.
                 </>
               )}

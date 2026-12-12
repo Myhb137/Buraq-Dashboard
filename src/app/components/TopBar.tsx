@@ -64,7 +64,7 @@ export function TopBar({ onMenuToggle, activeTab }: TopBarProps) {
         {/* Right Section */}
         <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
           {/* Role Badge */}
-          <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase border bg-blue-100 text-blue-700 border-blue-200">
+          <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase border bg-violet-100 text-violet-700 border-violet-200">
             {role.charAt(0).toUpperCase() + role.slice(1)}
           </span>
 
@@ -76,7 +76,7 @@ export function TopBar({ onMenuToggle, activeTab }: TopBarProps) {
               onClick={() => setLangMenuOpen(prev => !prev)}
               className="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors text-sm font-medium text-gray-700"
             >
-              <LanguageIcon fontSize="small" className="text-blue-600" />
+              <LanguageIcon fontSize="small" className="text-violet-600" />
               <span className="hidden sm:inline">{currentLang.flag} {currentLang.label}</span>
               <span className="sm:hidden">{currentLang.flag}</span>
             </motion.button>
@@ -96,7 +96,7 @@ export function TopBar({ onMenuToggle, activeTab }: TopBarProps) {
                       onClick={() => { setLanguage(option.code); setLangMenuOpen(false); }}
                       className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 text-sm font-medium transition-colors ${
                         language === option.code
-                          ? 'text-blue-600 bg-blue-50'
+                          ? 'text-violet-600 bg-violet-50'
                           : 'text-gray-700 hover:bg-gray-50'
                       } ${isRTL ? 'flex-row-reverse text-right' : 'text-left'}`}
                     >
@@ -104,7 +104,7 @@ export function TopBar({ onMenuToggle, activeTab }: TopBarProps) {
                         <span>{option.flag}</span>
                         <span>{option.label}</span>
                       </span>
-                      {language === option.code && <Check fontSize="small" className="text-blue-600" />}
+                      {language === option.code && <Check fontSize="small" className="text-violet-600" />}
                     </button>
                   ))}
                 </motion.div>

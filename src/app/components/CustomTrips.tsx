@@ -74,7 +74,7 @@ export function CustomTrips() {
               placeholder="Search destination, user..." 
               value={searchQuery} 
               onChange={(e) => setSearchQuery(e.target.value)} 
-              className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-indigo-200" 
+              className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-purple-200" 
             />
           </div>
         </div>
@@ -82,7 +82,7 @@ export function CustomTrips() {
         {error && <div className="p-4 mb-4 bg-red-50 text-red-600 rounded-xl">{error}</div>}
 
         {isLoading ? (
-          <div className="flex justify-center p-10"><div className="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div></div>
+          <div className="flex justify-center p-10"><div className="w-10 h-10 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin"></div></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm table-fixed">
@@ -116,7 +116,7 @@ export function CustomTrips() {
                         {new Date(trip.return_date).toLocaleDateString()}
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-blue-600">{trip.budget} DZD</div>
+                        <div className="font-semibold text-violet-600">{trip.budget} DZD</div>
                         <div className="text-xs text-gray-500">{trip.travelers} Travelers</div>
                       </td>
                       <td className="py-3 px-4">

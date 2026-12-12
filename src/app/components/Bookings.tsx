@@ -3,7 +3,6 @@ import { useLocation } from 'react-router';
 import { motion } from 'motion/react';
 import {
   Search,
-  Visibility,
   CheckCircle,
   HourglassEmpty,
   CalendarToday,
@@ -19,7 +18,6 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { useBookings } from '../context/useBookings';
 import type { DashboardBooking } from '../context/bookingContextTypes';
-import { PaymentReceiptView } from './PaymentReceiptView';
 import { BookingWorkflowPanel } from './BookingWorkflowPanel';
 import type { WorkflowAction } from '../utils/bookingWorkflow';
 import {
@@ -31,6 +29,7 @@ import {
   type GetBookingsParams,
 } from '../utils/bookingQuery';
 import { isSuperAdmin } from '../utils/authRole';
+import { bookingService } from '../services/bookingService';
 
 const statusLabel = (status: string, tBookings: Record<string, string>) =>
   tBookings[status] || status;
@@ -80,6 +79,31 @@ export function Bookings() {
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [statusError, setStatusError] = useState<string | null>(null);
   const [statusSuccess, setStatusSuccess] = useState<string | null>(null);
+  const [paymentStatusLoading, setPaymentStatusLoading] = useState(false);
+  const [paymentNeedsReview, setPaymentNeedsReview] = useState(false);
+
+  useEffect(() => {
+    if (!isModalOpen || !selectedBooking) return;
+    let active = true;
+    setPaymentStatusLoading(true);
+    bookingService.getPaymentStatus(selectedBooking.id)
+      .then((payment) => {
+        if (!active) return;
+        const nextStatus = String(payment.status ?? '').trim();
+        const nextPaymentStatus = String(payment.payment_status ?? '').trim();
+        if (nextStatus || nextPaymentStatus) {
+          setSelectedBooking((current) => current?.id === selectedBooking.id
+            ? { ...current, ...(nextStatus ? { status: nextStatus, apiStatus: nextStatus } : {}), ...(nextPaymentStatus ? { paymentStatus: nextPaymentStatus } : {}) }
+            : current);
+        }
+        setPaymentNeedsReview(payment.needs_review === true);
+      })
+      .catch(() => {
+        // Keep the payment state already returned by the bookings list.
+      })
+      .finally(() => { if (active) setPaymentStatusLoading(false); });
+    return () => { active = false; };
+  }, [isModalOpen, selectedBooking?.id]);
 
   useEffect(() => {
     if (!selectedBooking) return;
@@ -171,7 +195,7 @@ export function Bookings() {
   if (isLoading && bookings.length === 0) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" />
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-violet-600" />
       </div>
     );
   }
@@ -181,10 +205,10 @@ export function Bookings() {
       <div className="flex flex-col gap-4 w-full max-w-full shrink-0">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
-            { value: stats.total, label: t.bookings.totalBookings, icon: CalendarToday, gradient: 'from-blue-600 to-indigo-600' },
+            { value: stats.total, label: t.bookings.totalBookings, icon: CalendarToday, gradient: 'from-violet-600 to-purple-600' },
             { value: stats.confirmed, label: t.bookings.confirmed, icon: CheckCircle, gradient: 'from-emerald-500 to-teal-600' },
             { value: stats.pending, label: t.bookings.pending, icon: HourglassEmpty, gradient: 'from-amber-400 to-orange-500' },
-            { value: stats.completed, label: t.bookings.completed, icon: CheckCircle, gradient: 'from-indigo-500 to-purple-600' },
+            { value: stats.completed, label: t.bookings.completed, icon: CheckCircle, gradient: 'from-purple-500 to-purple-600' },
           ].map((card, i) => (
             <motion.div
               key={card.label}
@@ -207,7 +231,7 @@ export function Bookings() {
         </div>
 
         <div className="bg-white/80 backdrop-blur-sm border border-gray-200/50 rounded-2xl p-3 sm:p-4 shadow-md">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
             <div className="flex-1 relative min-w-0">
               <Search className={`absolute top-1/2 -translate-y-1/2 text-gray-400 ${isRTL ? 'right-3' : 'left-3'}`} />
               <input
@@ -215,14 +239,14 @@ export function Bookings() {
                 placeholder={t.bookings.searchBookings}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className={`w-full min-w-0 py-2.5 text-base sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 ${isRTL ? 'pr-10 pl-3 text-right' : 'pl-10 pr-3 text-left'}`}
+                className={`w-full min-w-0 py-2.5 text-base sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 ${isRTL ? 'pr-10 pl-3 text-right' : 'pl-10 pr-3 text-left'}`}
               />
             </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2 min-w-0">
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-                className="flex-1 sm:flex-none min-w-[8rem] px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full sm:w-auto min-w-0 sm:min-w-[9rem] px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
                 aria-label={t.common.status}
               >
                 <option value="all">{t.common.all} — {t.common.status}</option>
@@ -235,7 +259,7 @@ export function Bookings() {
               <select
                 value={paymentStatusFilter}
                 onChange={(e) => setPaymentStatusFilter(e.target.value as typeof paymentStatusFilter)}
-                className="flex-1 sm:flex-none min-w-[8rem] px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full sm:w-auto min-w-0 sm:min-w-[9rem] px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
                 aria-label={t.bookings.paymentStatus}
               >
                 <option value="all">{t.common.all} — {t.bookings.paymentStatus}</option>
@@ -249,7 +273,7 @@ export function Bookings() {
                 type="button"
                 whileTap={{ scale: 0.95 }}
                 onClick={() => refreshBookings(buildQueryParams())}
-                className="p-2.5 bg-gray-50 border border-gray-200 rounded-xl hover:bg-gray-100"
+                className="col-span-2 sm:col-span-1 justify-self-end p-2.5 bg-violet-50 border border-violet-100 rounded-xl hover:bg-violet-100"
                 title="Refresh"
               >
                 <RestartAlt className={`text-gray-600 ${isLoading ? 'animate-spin' : ''}`} />
@@ -277,18 +301,13 @@ export function Bookings() {
                   </th>
                 )}
                 <th className="px-3 py-3 text-xs font-semibold text-gray-900 whitespace-nowrap">{t.bookings.amount}</th>
-                {superAdmin && (
-                  <th className="px-3 py-3 text-xs font-semibold text-gray-900">{t.bookings.paymentReceipt}</th>
-                )}
-                <th className="px-3 py-3 text-xs font-semibold text-gray-900">{t.common.status}</th>
                 <th className="px-3 py-3 text-xs font-semibold text-gray-900">{t.bookings.paymentStatus}</th>
-                <th className="px-3 py-3 text-xs font-semibold text-gray-900">{t.common.actions}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
               {filteredBookings.length === 0 ? (
                 <tr>
-                  <td colSpan={superAdmin ? 9 : 7} className="px-4 py-12 text-center text-gray-500 text-sm">
+                  <td colSpan={superAdmin ? 6 : 5} className="px-4 py-12 text-center text-gray-500 text-sm">
                     {t.bookings.noBookings}
                   </td>
                 </tr>
@@ -299,10 +318,21 @@ export function Bookings() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: index * 0.03 }}
-                    className="hover:bg-blue-50/50"
+                    className="hover:bg-violet-50/50"
                   >
                     <td className="px-3 py-3 whitespace-nowrap">
-                      <p className="font-semibold text-blue-600 text-xs sm:text-sm">{booking.bookingRef}</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedBooking(booking);
+                          setStatusError(null);
+                          setStatusSuccess(null);
+                          setIsModalOpen(true);
+                        }}
+                        className="font-semibold text-violet-800 text-xs sm:text-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
+                      >
+                        {booking.bookingRef}
+                      </button>
                     </td>
                     <td className="px-3 py-3 max-w-[10rem] sm:max-w-[14rem]">
                       <p className="font-medium text-gray-900 text-sm truncate">{booking.customerName}</p>
@@ -313,48 +343,18 @@ export function Bookings() {
                     </td>
                     {superAdmin && (
                       <td className="px-3 py-3 hidden md:table-cell max-w-[10rem]">
-                        <p className="text-sm text-indigo-700 font-medium truncate">{booking.agencyName}</p>
+                        <p className="text-sm text-purple-700 font-medium truncate">{booking.agencyName}</p>
                       </td>
                     )}
                     <td className="px-3 py-3 whitespace-nowrap text-sm font-semibold">{booking.amount}</td>
-                    {superAdmin && (
-                      <td className="px-3 py-3">
-                        <PaymentReceiptView
-                          bookingId={booking.id}
-                          receiptUrl={booking.receiptUrl}
-                          compact
-                          superAdminOnly
-                          isSuperAdmin={superAdmin}
-                        />
-                      </td>
-                    )}
                     <td className="px-3 py-3 whitespace-nowrap">
-                      <span
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[0.65rem] sm:text-xs font-bold border ${getStatusColor(booking.status)}`}
-                      >
-                        {statusLabel(booking.status, t.bookings)}
-                      </span>
-                    </td>
-                    <td className="px-3 py-3 whitespace-nowrap">
-                      <span
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[0.65rem] sm:text-xs font-bold border ${getPaymentStatusColor(booking.paymentStatus)}`}
-                      >
-                        {paymentStatusLabel(booking.paymentStatus, t.bookings)}
-                      </span>
-                    </td>
-                    <td className="px-3 py-3 whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedBooking(booking);
-                          setStatusError(null);
-                          setStatusSuccess(null);
-                          setIsModalOpen(true);
-                        }}
-                        className="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100"
-                      >
-                        <Visibility className="text-lg" />
-                      </button>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[0.65rem] sm:text-xs font-bold border ${getPaymentStatusColor(booking.paymentStatus)}`}
+                        >
+                          {paymentStatusLabel(booking.paymentStatus, t.bookings)}
+                        </span>
+                      </div>
                     </td>
                   </motion.tr>
                 ))
@@ -372,11 +372,11 @@ export function Bookings() {
             animate={{ scale: 1, opacity: 1 }}
             className="relative bg-white rounded-2xl shadow-2xl w-full max-w-[min(40rem,calc(100vw-1rem))] max-h-[min(92dvh,100%)] flex flex-col overflow-hidden z-10"
           >
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 text-white shrink-0">
+            <div className="bg-gradient-to-r from-violet-600 to-purple-600 p-4 text-white shrink-0">
               <div className={`flex justify-between items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <div className="min-w-0">
                   <h3 className="text-lg font-bold truncate">{t.bookings.bookingDetails}</h3>
-                  <p className="text-blue-100 text-sm">{selectedBooking.bookingRef}</p>
+                  <p className="text-violet-100 text-sm">{selectedBooking.bookingRef}</p>
                 </div>
                 <button type="button" onClick={() => setIsModalOpen(false)} className="p-2 hover:bg-white/20 rounded-full shrink-0">
                   <Close />
@@ -388,7 +388,7 @@ export function Bookings() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div className="space-y-2 min-w-0">
                   <p className="font-bold text-gray-900 flex items-center gap-2">
-                    <AccountCircle className="text-blue-600" />
+                    <AccountCircle className="text-violet-600" />
                     {selectedBooking.customerName}
                   </p>
                   <p className="text-gray-600 flex items-center gap-2 truncate">
@@ -403,8 +403,8 @@ export function Bookings() {
                 <div className="space-y-2 min-w-0">
                   <p className="font-bold text-gray-900">{selectedBooking.offerName}</p>
                   {superAdmin && selectedBooking.agencyName && selectedBooking.agencyName !== '-' && (
-                    <p className="text-xs font-semibold text-indigo-600 flex items-center gap-1">
-                      <span className="inline-block w-2 h-2 rounded-full bg-indigo-400"></span>
+                    <p className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+                      <span className="inline-block w-2 h-2 rounded-full bg-purple-400"></span>
                       {selectedBooking.agencyName}
                     </p>
                   )}
@@ -412,24 +412,19 @@ export function Bookings() {
                     <LocationOn fontSize="small" />
                     {selectedBooking.destination}
                   </p>
-                  <p className="text-blue-600 font-black text-lg">{selectedBooking.amount}</p>
+                  <p className="text-violet-600 font-black text-lg">{selectedBooking.amount}</p>
                   {selectedBooking.depositAmount > 0 && (
                     <p className="text-sm text-gray-600">
                       {t.bookings.depositAmount}:{' '}
                       <span className="font-bold">{selectedBooking.depositAmount} DZD</span>
                     </p>
                   )}
+                  {paymentStatusLoading && <p className="text-xs text-gray-400">Refreshing payment status…</p>}
+                  {paymentNeedsReview && (
+                    <p className="text-xs font-medium text-amber-700">Payment received and needs review.</p>
+                  )}
                 </div>
               </div>
-
-              {superAdmin && (
-                <PaymentReceiptView
-                  bookingId={selectedBooking.id}
-                  receiptUrl={selectedBooking.depositReceiptUrl || selectedBooking.receiptUrl}
-                  superAdminOnly
-                  isSuperAdmin={superAdmin}
-                />
-              )}
 
               <div className="pt-4 border-t border-gray-100">
                 <BookingWorkflowPanel

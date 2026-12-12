@@ -101,7 +101,7 @@ export function BookingWorkflowPanel({
       {/* Visual Stepper Section */}
       <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm space-y-4">
         <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
-          <PlaylistAddCheckOutlined style={{ fontSize: 16 }} className="text-blue-500" />
+          <PlaylistAddCheckOutlined style={{ fontSize: 16 }} className="text-violet-500" />
           {tBookings.workflowLifecycle || 'Booking Workflow Lifecycle'}
         </h3>
         
@@ -112,7 +112,7 @@ export function BookingWorkflowPanel({
           
           {/* Active progress track line */}
           <div 
-            className="absolute top-[21px] left-4 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 -z-0 transition-all duration-500"
+            className="absolute top-[21px] left-4 h-0.5 bg-gradient-to-r from-violet-500 to-purple-500 -z-0 transition-all duration-500"
             style={{ width: `${(currentStep / (WORKFLOW_STEPS.length - 1)) * 92}%` }}
           />
 
@@ -129,7 +129,7 @@ export function BookingWorkflowPanel({
                     animate={{ scale: active ? 1.05 : 1 }}
                     className={`w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all ${
                       active 
-                        ? 'bg-gradient-to-br from-blue-500 to-indigo-600 text-white border-blue-500 shadow-md shadow-blue-200' 
+                        ? 'bg-gradient-to-br from-violet-500 to-purple-600 text-white border-violet-500 shadow-md shadow-violet-200' 
                         : done
                           ? 'bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-100'
                           : 'bg-white text-gray-400 border-gray-200 hover:border-gray-300'
@@ -144,7 +144,7 @@ export function BookingWorkflowPanel({
 
                   {/* Step Label */}
                   <span className={`text-[10px] sm:text-[11px] font-bold mt-2 text-center transition-colors ${
-                    active ? 'text-indigo-600' : done ? 'text-emerald-600' : 'text-gray-400'
+                    active ? 'text-purple-600' : done ? 'text-emerald-600' : 'text-gray-400'
                   }`}>
                     {STEP_LABELS[step] || step}
                   </span>
@@ -155,10 +155,10 @@ export function BookingWorkflowPanel({
         </div>
 
         {/* Current Step Description Card */}
-        <div className="bg-gradient-to-r from-gray-50 to-blue-50/30 rounded-xl p-3.5 border border-gray-100/70 text-xs">
+        <div className="bg-gradient-to-r from-gray-50 to-violet-50/30 rounded-xl p-3.5 border border-gray-100/70 text-xs">
           <p className="font-semibold text-gray-800 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            Current Stage: <span className="text-blue-600 font-bold">{STEP_LABELS[WORKFLOW_STEPS[currentStep]] || WORKFLOW_STEPS[currentStep]}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
+            Current Stage: <span className="text-violet-600 font-bold">{STEP_LABELS[WORKFLOW_STEPS[currentStep]] || WORKFLOW_STEPS[currentStep]}</span>
           </p>
           <p className="text-gray-500 mt-1 leading-relaxed">
             {STEP_DESCRIPTIONS[WORKFLOW_STEPS[currentStep]]}
@@ -189,11 +189,11 @@ export function BookingWorkflowPanel({
 
       {/* User Information Waiting States */}
       {waitingHint && userRole === 'superadmin' && (
-        <div className="bg-indigo-50/50 border border-indigo-100 rounded-2xl px-4 py-3.5 flex gap-3 items-start">
-          <InfoOutlined className="text-indigo-500 shrink-0 mt-0.5" style={{ fontSize: 18 }} />
+        <div className="bg-purple-50/50 border border-purple-100 rounded-2xl px-4 py-3.5 flex gap-3 items-start">
+          <InfoOutlined className="text-purple-500 shrink-0 mt-0.5" style={{ fontSize: 18 }} />
           <div className="space-y-0.5">
-            <p className="text-xs font-bold text-indigo-950">Next Action Required</p>
-            <p className="text-xs text-indigo-700/90 leading-relaxed">
+            <p className="text-xs font-bold text-purple-950">Next Action Required</p>
+            <p className="text-xs text-purple-700/90 leading-relaxed">
               {waitingHint}
             </p>
           </div>
@@ -208,11 +208,11 @@ export function BookingWorkflowPanel({
             {lifecycleActions.length > 0 && (
               <div className="flex flex-wrap gap-3">
                  {lifecycleActions.map((action) => {
-                  let btnColor = 'from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-blue-100';
+                  let btnColor = 'from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 shadow-violet-100';
                   if (action.nextStatus === 'completed') {
                     btnColor = 'from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 shadow-emerald-100';
                   } else if (action.nextStatus === 'ready_for_agency') {
-                    btnColor = 'from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-indigo-100';
+                    btnColor = 'from-purple-600 to-purple-600 hover:from-purple-700 hover:to-purple-700 shadow-purple-100';
                   } else if (action.nextStatus === 'cancelled') {
                     btnColor = 'from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 shadow-rose-100';
                   }
@@ -286,8 +286,8 @@ export function BookingWorkflowPanel({
 
       {/* Notifications and Alerts */}
       {isUpdating && (
-        <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 px-1">
-          <div className="w-3.5 h-3.5 border-2 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
+        <div className="flex items-center gap-2 text-xs font-semibold text-violet-600 px-1">
+          <div className="w-3.5 h-3.5 border-2 border-violet-200 border-t-violet-600 rounded-full animate-spin" />
           <span>{tBookings.validating || 'Applying workflow transition...'}</span>
         </div>
       )}

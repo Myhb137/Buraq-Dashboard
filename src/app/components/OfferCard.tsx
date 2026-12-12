@@ -118,7 +118,7 @@ export function OfferCard({ offer, index, viewMode, onEdit, onDelete }: OfferCar
                   <span className="truncate">{offer.agencyName || offer.agencyEmail}</span>
                 </div>
               )}
-              <div className="font-bold text-blue-600 ml-auto">{offer.price}</div>
+              <div className="font-bold text-violet-600 ml-auto">{offer.price}</div>
             </div>
           </div>
 
@@ -131,7 +131,7 @@ export function OfferCard({ offer, index, viewMode, onEdit, onDelete }: OfferCar
                 e.stopPropagation();
                 onEdit?.();
               }}
-              className="p-2 hover:bg-indigo-50 text-indigo-600 rounded-xl transition-colors"
+              className="p-2 hover:bg-purple-50 text-purple-600 rounded-xl transition-colors"
               title="Edit"
             >
               <Edit className="text-xl" />
@@ -196,7 +196,7 @@ export function OfferCard({ offer, index, viewMode, onEdit, onDelete }: OfferCar
             className="p-3 bg-white/90 backdrop-blur-sm rounded-xl hover:bg-white transition-colors"
             title="Edit"
           >
-            <Edit className="text-indigo-600" />
+            <Edit className="text-purple-600" />
           </motion.button>
          
           <motion.button
@@ -239,7 +239,7 @@ export function OfferCard({ offer, index, viewMode, onEdit, onDelete }: OfferCar
         <div className="flex items-center justify-between pt-4 border-t border-gray-200/50">
           <div>
             <p className="text-xs text-gray-500">Starting from</p>
-            <p className="text-xl font-bold text-blue-600">{offer.price}</p>
+            <p className="text-xl font-bold text-violet-600">{offer.price}</p>
           </div>
           <div className="text-right">
             <p className="text-xs text-gray-500">Bookings</p>

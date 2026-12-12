@@ -232,7 +232,7 @@ function AgencyStatsModal({
         {/* Header */}
         <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center font-bold text-indigo-700 text-lg border border-indigo-200 overflow-hidden">
+            <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center font-bold text-purple-700 text-lg border border-purple-200 overflow-hidden">
               {admin.agency_logo_url ? (
                 <img src={admin.agency_logo_url} alt="logo" className="w-12 h-12 rounded-full object-cover" />
               ) : (
@@ -265,12 +265,12 @@ function AgencyStatsModal({
               <div className="text-2xl font-bold text-emerald-900">{stats.totalRevenue.toLocaleString()} DZD</div>
             </div>
 
-            <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl flex flex-col justify-between shadow-sm">
+            <div className="p-4 bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-100 rounded-2xl flex flex-col justify-between shadow-sm">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold text-blue-800 uppercase tracking-wider">Bookings</span>
-                <People className="text-blue-600" />
+                <span className="text-xs font-semibold text-violet-800 uppercase tracking-wider">Bookings</span>
+                <People className="text-violet-600" />
               </div>
-              <div className="text-2xl font-bold text-blue-900">{stats.bookingsCount}</div>
+              <div className="text-2xl font-bold text-violet-900">{stats.bookingsCount}</div>
             </div>
 
             <div className="p-4 bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100 rounded-2xl flex flex-col justify-between shadow-sm">
@@ -354,7 +354,7 @@ function AgencyStatsModal({
                         <tr key={o.id} className="hover:bg-white/50 transition-colors">
                           <td className="py-2.5 px-3 font-medium text-gray-900">{o.name}</td>
                           <td className="py-2.5 px-3 text-gray-600">{o.destination}</td>
-                          <td className="py-2.5 px-3 text-center font-semibold text-indigo-600">{o.bookingsCount}</td>
+                          <td className="py-2.5 px-3 text-center font-semibold text-purple-600">{o.bookingsCount}</td>
                           <td className="py-2.5 px-3 text-right font-bold text-emerald-600">{o.revenue.toLocaleString()} DZD</td>
                         </tr>
                       ))}
@@ -731,13 +731,13 @@ export function AdminManagement() {
         <div className="flex items-center gap-2 bg-gray-50 p-1 rounded-xl">
           <button
             onClick={() => setActiveTab('agencies')}
-            className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all ${activeTab === 'agencies' ? 'bg-white text-indigo-600 shadow' : 'text-gray-600 hover:text-gray-900'}`}
+            className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all ${activeTab === 'agencies' ? 'bg-white text-purple-600 shadow' : 'text-gray-600 hover:text-gray-900'}`}
           >
             <Business className="text-lg" /> {t.admins.agencies}
           </button>
           <button
             onClick={() => setActiveTab('offers')}
-            className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all ${activeTab === 'offers' ? 'bg-white text-indigo-600 shadow' : 'text-gray-600 hover:text-gray-900'}`}
+            className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all ${activeTab === 'offers' ? 'bg-white text-purple-600 shadow' : 'text-gray-600 hover:text-gray-900'}`}
           >
             <Inventory2 className="text-lg" /> {t.admins.allOffers}
           </button>
@@ -762,12 +762,12 @@ export function AdminManagement() {
                 <div className="text-sm text-gray-500">{t.admins.manageAdminsDesc || ''}</div>
               </div>
               <div className="flex items-center gap-3 w-full md:w-auto">
-                <motion.button type="button" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => setFormOpen(true)} className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-medium shadow hover:shadow-md inline-flex items-center gap-2">
+                <motion.button type="button" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => setFormOpen(true)} className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 text-white font-medium shadow hover:shadow-md inline-flex items-center gap-2">
                   <PersonAdd className="text-lg" /> {t.admins.createAdmin}
                 </motion.button>
                 <div className="relative w-full md:w-72">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search agencies, name, email..." className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-indigo-200" />
+                  <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search agencies, name, email..." className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-purple-200" />
                 </div>
               </div>
             </div>
@@ -776,7 +776,7 @@ export function AdminManagement() {
             <div className="flex items-center gap-2 mb-4 flex-wrap">
               {(
                 [
-                  { key: 'all', label: 'All', count: admins.length, activeClass: 'bg-indigo-600 text-white shadow-md shadow-indigo-100', inactiveClass: 'bg-gray-100 text-gray-600 hover:bg-gray-200' },
+                  { key: 'all', label: 'All', count: admins.length, activeClass: 'bg-purple-600 text-white shadow-md shadow-purple-100', inactiveClass: 'bg-gray-100 text-gray-600 hover:bg-gray-200' },
                   { key: 'active', label: 'Active', count: admins.filter((a) => a.status !== 'deactivated').length, activeClass: 'bg-emerald-500 text-white shadow-md shadow-emerald-100', inactiveClass: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' },
                   { key: 'inactive', label: 'Inactive', count: admins.filter((a) => a.status === 'deactivated').length, activeClass: 'bg-rose-500 text-white shadow-md shadow-rose-100', inactiveClass: 'bg-rose-50 text-rose-700 hover:bg-rose-100' },
                 ] as const
@@ -833,7 +833,7 @@ export function AdminManagement() {
                       {pagedAdmins.length === 0 ? (
                         <tr>
                           <td colSpan={6} className="py-10">
-                            <EmptyState title={t.admins.noAdmins || 'No agency admins yet'} subtitle={t.admins.createFirstAdmin || ''} action={<button type="button" onClick={() => setFormOpen(true)} className="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">{t.admins.createAdmin}</button>} />
+                            <EmptyState title={t.admins.noAdmins || 'No agency admins yet'} subtitle={t.admins.createFirstAdmin || ''} action={<button type="button" onClick={() => setFormOpen(true)} className="mt-3 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">{t.admins.createAdmin}</button>} />
                           </td>
                         </tr>
                       ) : (
@@ -845,7 +845,7 @@ export function AdminManagement() {
                             <tr key={id} className={`hover:bg-gray-50 transition-colors ${inactive ? 'bg-rose-50' : ''}`}>
                               <td className="py-3 px-4">
                                 <div className="flex items-center gap-3">
-                                  <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm ${inactive ? 'bg-rose-100 text-rose-700' : 'bg-indigo-100 text-indigo-700'}`}>
+                                  <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm ${inactive ? 'bg-rose-100 text-rose-700' : 'bg-purple-100 text-purple-700'}`}>
                                     {admin.agency_logo_url ? (
                                       <img src={admin.agency_logo_url} alt="logo" className="w-10 h-10 rounded-full object-cover" onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
                                     ) : (
@@ -880,10 +880,10 @@ export function AdminManagement() {
                               </td>
                               <td className="py-3 px-4 text-right">
                                 <div className="inline-flex items-center gap-2">
-                                  <button onClick={() => { setSelectedStatsAdmin(admin); setIsStatsModalOpen(true); }} className="p-2 rounded-lg text-gray-400 hover:text-indigo-600 hover:bg-indigo-50" title="View Agency Performance">
+                                  <button onClick={() => { setSelectedStatsAdmin(admin); setIsStatsModalOpen(true); }} className="p-2 rounded-lg text-gray-400 hover:text-purple-600 hover:bg-purple-50" title="View Agency Performance">
                                     <BarChartIcon />
                                   </button>
-                                  <button className="p-2 rounded-lg text-gray-400 hover:text-indigo-600 hover:bg-indigo-50">
+                                  <button className="p-2 rounded-lg text-gray-400 hover:text-purple-600 hover:bg-purple-50">
                                     <Edit />
                                   </button>
                                   <button onClick={() => openDeleteConfirm('admin', id, getAdminName(admin))} className="p-2 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50">
@@ -902,7 +902,7 @@ export function AdminManagement() {
                 {/* Mobile cards */}
                 <div className="md:hidden space-y-3">
                   {filteredAdmins.length === 0 ? (
-                    <EmptyState title={t.admins.noAdmins || 'No agency admins yet'} subtitle={t.admins.createFirstAdmin || ''} action={<button type="button" onClick={() => setFormOpen(true)} className="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">{t.admins.createAdmin}</button>} />
+                    <EmptyState title={t.admins.noAdmins || 'No agency admins yet'} subtitle={t.admins.createFirstAdmin || ''} action={<button type="button" onClick={() => setFormOpen(true)} className="mt-3 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">{t.admins.createAdmin}</button>} />
                   ) : (
                     filteredAdmins.map((admin) => {
                       const id = admin._id || admin.id || '';
@@ -912,7 +912,7 @@ export function AdminManagement() {
                         <div key={id} className="p-4 bg-white rounded-2xl border border-gray-100 shadow-sm">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                              <div className={`w-12 h-12 rounded-full flex items-center justify-center font-semibold text-lg ${inactive ? 'bg-rose-100 text-rose-700' : 'bg-indigo-100 text-indigo-700'}`}>
+                              <div className={`w-12 h-12 rounded-full flex items-center justify-center font-semibold text-lg ${inactive ? 'bg-rose-100 text-rose-700' : 'bg-purple-100 text-purple-700'}`}>
                                 {admin.agency_logo_url ? (
                                   <img src={admin.agency_logo_url} alt="logo" className="w-12 h-12 rounded-full object-cover" onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
                                 ) : (
@@ -924,7 +924,7 @@ export function AdminManagement() {
                                 <div className="text-sm text-gray-500">{getAdminName(admin)}</div>
                                 <div className="text-xs text-gray-500">{admin.email}</div>
                                 {!isLoadingStatsData && (
-                                  <div className="text-xs text-indigo-600 font-semibold mt-1">
+                                  <div className="text-xs text-purple-600 font-semibold mt-1">
                                     {agStats.totalRevenue.toLocaleString()} DZD • {agStats.bookingsCount} b • {agStats.offersCount} o
                                   </div>
                                 )}
@@ -933,10 +933,10 @@ export function AdminManagement() {
                             <div className="flex flex-col items-end gap-2">
                               <div className={`text-xs font-semibold px-3 py-1 rounded-full ${inactive ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{inactive ? t.common.inactive : t.common.active}</div>
                               <div className="flex items-center gap-2">
-                                <button onClick={() => { setSelectedStatsAdmin(admin); setIsStatsModalOpen(true); }} className="p-2 rounded-lg text-gray-400 hover:text-indigo-600 hover:bg-indigo-50" title="View Agency Performance">
+                                <button onClick={() => { setSelectedStatsAdmin(admin); setIsStatsModalOpen(true); }} className="p-2 rounded-lg text-gray-400 hover:text-purple-600 hover:bg-purple-50" title="View Agency Performance">
                                   <BarChartIcon />
                                 </button>
-                                <button className="p-2 rounded-lg text-gray-400 hover:text-indigo-600 hover:bg-indigo-50">
+                                <button className="p-2 rounded-lg text-gray-400 hover:text-purple-600 hover:bg-purple-50">
                                   <Edit />
                                 </button>
                                 <button onClick={() => openDeleteConfirm('admin', id, getAdminName(admin))} className="p-2 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50">
@@ -958,7 +958,7 @@ export function AdminManagement() {
                     <div className="flex items-center gap-2">
                       <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="px-3 py-1 rounded-lg bg-gray-100 disabled:opacity-50">Previous</button>
                       {Array.from({ length: totalPages }).map((_, i) => (
-                        <button key={i} onClick={() => setPage(i + 1)} className={`px-3 py-1 rounded-lg ${page === i + 1 ? 'bg-indigo-600 text-white' : 'bg-gray-100'}`}>{i + 1}</button>
+                        <button key={i} onClick={() => setPage(i + 1)} className={`px-3 py-1 rounded-lg ${page === i + 1 ? 'bg-purple-600 text-white' : 'bg-gray-100'}`}>{i + 1}</button>
                       ))}
                       <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page === totalPages} className="px-3 py-1 rounded-lg bg-gray-100 disabled:opacity-50">Next</button>
                     </div>
@@ -978,7 +978,7 @@ export function AdminManagement() {
             </div>
             <div className="w-full md:w-80 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input placeholder={t.admins.searchOffers} value={offerSearchQuery} onChange={(e) => setOfferSearchQuery(e.target.value)} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-indigo-200" />
+              <input placeholder={t.admins.searchOffers} value={offerSearchQuery} onChange={(e) => setOfferSearchQuery(e.target.value)} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-purple-200" />
             </div>
           </div>
 
@@ -1022,7 +1022,7 @@ export function AdminManagement() {
                         <tr key={id} className="hover:bg-gray-50 transition-colors">
                           <td className="py-3 px-4 font-medium text-gray-900">{offer.name || offer.title || 'Untitled'}</td>
                           <td className="py-3 px-4 text-gray-600">{offer.location || offer.destination || '-'}</td>
-                          <td className="py-3 px-4 font-semibold text-blue-600">{offer.total_price ? `${offer.total_price} DZD` : offer.price ? `${offer.price} DZD` : '0 DZD'}</td>
+                          <td className="py-3 px-4 font-semibold text-violet-600">{offer.total_price ? `${offer.total_price} DZD` : offer.price ? `${offer.price} DZD` : '0 DZD'}</td>
                           <td className="py-3 px-4 text-gray-600">{offer.agency?.name || offer.creator?.name || 'Unknown Agency'}</td>
                           <td className="py-3 px-4 text-right">
                             <div className="inline-flex items-center gap-2">
@@ -1065,7 +1065,7 @@ export function AdminManagement() {
                 <label className="block text-sm text-gray-700 mb-1">{t.admins.agencyName}</label>
                 <div className="relative">
                   <Business className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input name="agency_name" value={formData.agency_name} onChange={handleInputChange} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-200" required />
+                  <input name="agency_name" value={formData.agency_name} onChange={handleInputChange} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-purple-200" required />
                 </div>
                 {formErrors.agency_name && <div className="text-rose-600 text-xs mt-1">{formErrors.agency_name}</div>}
               </div>
@@ -1074,7 +1074,7 @@ export function AdminManagement() {
                 <label className="block text-sm text-gray-700 mb-1">{t.common.email}</label>
                 <div className="relative">
                   <Email className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input name="email" type="email" value={formData.email} onChange={handleInputChange} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-200" required />
+                  <input name="email" type="email" value={formData.email} onChange={handleInputChange} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-purple-200" required />
                 </div>
                 {formErrors.email && <div className="text-rose-600 text-xs mt-1">{formErrors.email}</div>}
               </div>
@@ -1083,7 +1083,7 @@ export function AdminManagement() {
                 <label className="block text-sm text-gray-700 mb-1">{t.common.phone}</label>
                 <div className="relative">
                   <Badge className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input name="phone" value={formData.phone} onChange={handleInputChange} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-200" required />
+                  <input name="phone" value={formData.phone} onChange={handleInputChange} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-purple-200" required />
                 </div>
                 {formErrors.phone && <div className="text-rose-600 text-xs mt-1">{formErrors.phone}</div>}
               </div>
@@ -1092,7 +1092,7 @@ export function AdminManagement() {
                 <label className="block text-sm text-gray-700 mb-1">{t.login.password}</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input name="password" type={showPassword ? 'text' : 'password'} value={formData.password} onChange={handleInputChange} className="w-full pl-10 pr-12 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-200" required />
+                  <input name="password" type={showPassword ? 'text' : 'password'} value={formData.password} onChange={handleInputChange} className="w-full pl-10 pr-12 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-purple-200" required />
                   <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
                     {showPassword ? <VisibilityOff /> : <Visibility />}
                   </button>
@@ -1104,7 +1104,7 @@ export function AdminManagement() {
                 <label className="block text-sm text-gray-700 mb-1">Agency Logo URL</label>
                 <div className="relative">
                   <Business className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input name="agency_logo_url" value={formData.agency_logo_url} onChange={handleInputChange} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-200" />
+                  <input name="agency_logo_url" value={formData.agency_logo_url} onChange={handleInputChange} className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-purple-200" />
                 </div>
                 {formData.agency_logo_url && (
                   <div className="mt-2 flex items-center gap-3">
@@ -1118,7 +1118,7 @@ export function AdminManagement() {
                 <button type="button" onClick={() => setFormOpen(false)} className="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors">
                   {t.common.cancel || 'Cancel'}
                 </button>
-                <motion.button whileTap={{ scale: 0.995 }} type="submit" disabled={isSubmitting} className="flex-1 py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-xl font-medium shadow hover:shadow-md disabled:opacity-50 transition-all">
+                <motion.button whileTap={{ scale: 0.995 }} type="submit" disabled={isSubmitting} className="flex-1 py-2.5 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-xl font-medium shadow hover:shadow-md disabled:opacity-50 transition-all">
                   {isSubmitting ? t.common.creating : t.admins.createButton}
                 </motion.button>
               </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router';
 import { motion } from 'motion/react';
-import bouraqLogo from '../../assets/buraq-blue.png';
+import bouraqLogo from '../../assets/pegasus-mark.png';
 import {
   Dashboard,
   Inventory2,
@@ -70,7 +70,7 @@ export function Sidebar({ isOpen, onToggle, onLogout }: SidebarProps) {
         <div className="p-6 border-b border-gray-200/50">
           <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
             <div>
-              <img src={bouraqLogo} alt="Buraq" className="h-14 w-auto object-contain" />
+              <img src={bouraqLogo} alt="Buraq Pegasus" className="h-14 w-16 object-contain object-left" />
               <p className="text-xs text-gray-500 mt-1">{t.sidebar.agencyPortal}</p>
             </div>
             <button
@@ -99,7 +99,7 @@ export function Sidebar({ isOpen, onToggle, onLogout }: SidebarProps) {
                     isRTL ? 'flex-row-reverse text-right' : 'text-left'
                   } ${
                     isActive
-                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-600/30'
+                      ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-lg shadow-violet-600/30'
                       : 'text-gray-700 hover:bg-gray-100'
                   }`
                 }
@@ -128,13 +128,13 @@ export function Sidebar({ isOpen, onToggle, onLogout }: SidebarProps) {
             whileHover={{ scale: 1.02 }}
             className={`flex items-center gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer ${isRTL ? 'flex-row-reverse' : ''}`}
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold shrink-0">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-600 to-purple-600 flex items-center justify-center text-white font-bold shrink-0">
               {displayInitial}
             </div>
             <div className={`flex-1 min-w-0 ${isRTL ? 'text-right' : 'text-left'}`}>
               <p className="font-medium text-sm text-gray-900 truncate">{displayName}</p>
               <p className="text-xs text-gray-500 truncate">{displayEmail}</p>
-              <span className="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
+              <span className="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider text-violet-600 bg-violet-50 px-1.5 py-0.5 rounded">
                 {currentRole === 'superadmin' ? 'Super Admin' : currentRole === 'admin' ? 'Admin' : 'User'}
               </span>
             </div>

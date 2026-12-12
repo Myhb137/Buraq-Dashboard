@@ -80,14 +80,14 @@ export function TopOffers() {
   };
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm border border-gray-200/50 rounded-2xl p-6 shadow-lg h-full flex flex-col">
+    <div className="bg-white/80 backdrop-blur-sm border border-gray-200/50 rounded-2xl p-6 shadow-lg flex flex-col">
       <h3 className={`text-xl font-bold text-gray-900 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>
         {t.overview.topOffers}
       </h3>
-      <div className="space-y-3.5 flex-1 overflow-y-auto">
+      <div className="space-y-3.5">
         {isLoading ? (
           <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-600"></div>
           </div>
         ) : topOffers.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-gray-400">
@@ -103,7 +103,7 @@ export function TopOffers() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05, type: 'spring', stiffness: 260, damping: 20 }}
                 whileHover={{ scale: 1.015, backgroundColor: 'rgba(249, 250, 251, 0.95)' }}
-                className={`flex items-center gap-3.5 p-3 rounded-2xl border border-gray-100/60 hover:border-blue-200/60 bg-white/40 transition-all ${
+                className={`flex items-center gap-3.5 p-3 rounded-2xl border border-gray-100/60 hover:border-violet-200/60 bg-white/40 transition-all ${
                   isRTL ? 'flex-row-reverse' : ''
                 }`}
               >
@@ -113,7 +113,7 @@ export function TopOffers() {
                 </div>
                 {/* Offer Info */}
                 <div className={`flex-1 min-w-0 ${isRTL ? 'text-right' : 'text-left'}`}>
-                  <h4 className="font-bold text-sm text-gray-900 truncate hover:text-blue-600 transition-colors">
+                  <h4 className="font-bold text-sm text-gray-900 truncate hover:text-violet-600 transition-colors">
                     {offer.name}
                   </h4>
                   <div className={`flex items-center gap-2.5 mt-1 text-[11px] text-gray-500 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>

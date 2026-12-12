@@ -307,7 +307,7 @@ export function MyOffers({ onCreateOffer, onEditOffer, refreshTrigger }: MyOffer
             label: 'Total Offers',
             value: stats.total,
             icon: <TrendingUp className="text-white text-xl" />,
-            gradient: 'from-blue-600 to-indigo-600',
+            gradient: 'from-violet-600 to-purple-600',
             delay: 0,
           },
           {
@@ -377,7 +377,7 @@ export function MyOffers({ onCreateOffer, onEditOffer, refreshTrigger }: MyOffer
               placeholder="Search offers by name or destination..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all"
             />
           </div>
 
@@ -385,7 +385,7 @@ export function MyOffers({ onCreateOffer, onEditOffer, refreshTrigger }: MyOffer
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value as any)}
-              className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer transition-all"
+              className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer transition-all"
             >
               <option value="all">All Status</option>
               <option value="active">Active</option>
@@ -408,7 +408,7 @@ export function MyOffers({ onCreateOffer, onEditOffer, refreshTrigger }: MyOffer
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setViewMode('grid')}
-              className={`p-2 rounded-lg transition-all ${viewMode === 'grid' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-600 hover:text-gray-900'}`}
+              className={`p-2 rounded-lg transition-all ${viewMode === 'grid' ? 'bg-white text-violet-600 shadow-md' : 'text-gray-600 hover:text-gray-900'}`}
             >
               <GridView />
             </motion.button>
@@ -416,7 +416,7 @@ export function MyOffers({ onCreateOffer, onEditOffer, refreshTrigger }: MyOffer
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setViewMode('list')}
-              className={`p-2 rounded-lg transition-all ${viewMode === 'list' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-600 hover:text-gray-900'}`}
+              className={`p-2 rounded-lg transition-all ${viewMode === 'list' ? 'bg-white text-violet-600 shadow-md' : 'text-gray-600 hover:text-gray-900'}`}
             >
               <ViewList />
             </motion.button>
@@ -426,7 +426,7 @@ export function MyOffers({ onCreateOffer, onEditOffer, refreshTrigger }: MyOffer
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.98 }}
             onClick={onCreateOffer}
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/40 transition-all font-medium whitespace-nowrap"
+            className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-xl shadow-lg shadow-violet-600/30 hover:shadow-xl hover:shadow-violet-600/40 transition-all font-medium whitespace-nowrap"
           >
             <Add className="text-xl" />
             <span>Create Offer</span>
@@ -437,7 +437,7 @@ export function MyOffers({ onCreateOffer, onEditOffer, refreshTrigger }: MyOffer
       {/* ── Offers Grid / List ── */}
       {isLoading ? (
         <div className="flex justify-center items-center py-20">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" />
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-violet-600" />
         </div>
       ) : error ? (
         <div className="text-center py-12 text-red-500 bg-red-50 rounded-2xl border border-red-100">
@@ -458,7 +458,7 @@ export function MyOffers({ onCreateOffer, onEditOffer, refreshTrigger }: MyOffer
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => { setSearchQuery(''); setSelectedStatus('all'); }}
-            className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl shadow-lg font-medium"
+            className="px-6 py-3 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-xl shadow-lg font-medium"
           >
             Clear Filters
           </motion.button>

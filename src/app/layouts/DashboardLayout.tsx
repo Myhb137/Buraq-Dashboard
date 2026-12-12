@@ -33,7 +33,7 @@ function PageLoader() {
   return (
     <div className="flex items-center justify-center h-full min-h-[40vh]">
       <div className="flex flex-col items-center gap-3">
-        <div className="w-10 h-10 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" />
+        <div className="w-10 h-10 rounded-full border-4 border-violet-200 border-t-violet-600 animate-spin" />
         <span className="text-sm text-gray-400 font-medium">Loading…</span>
       </div>
     </div>
@@ -87,7 +87,7 @@ export function DashboardLayout({ onLogout }: DashboardLayoutProps) {
   }, []);
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-indigo-50/40 overflow-hidden">
+    <div className="flex h-screen bg-gradient-to-br from-gray-50 via-violet-50/30 to-purple-50/40 overflow-hidden">
       <Sidebar isOpen={sidebarOpen} onToggle={() => setSidebarOpen(!sidebarOpen)} onLogout={onLogout} />
 
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">

@@ -136,7 +136,7 @@ export function Settings() {
           className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all ${
             isEditing
               ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg'
-              : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg'
+              : 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-lg'
           }`}
         >
           {isEditing ? (
@@ -154,8 +154,8 @@ export function Settings() {
       </div>
 
       {/* Profile Picture */}
-      <div className="flex items-center gap-6 p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border border-blue-100">
-        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg uppercase">
+      <div className="flex items-center gap-6 p-6 bg-gradient-to-br from-violet-50 to-purple-50 rounded-2xl border border-violet-100">
+        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-violet-600 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg uppercase">
           {profileData.firstName.charAt(0) || 'U'}
         </div>
         <div className="flex-1">
@@ -165,7 +165,7 @@ export function Settings() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="text-sm text-blue-600 font-medium hover:text-blue-700"
+              className="text-sm text-violet-600 font-medium hover:text-violet-700"
             >
               Change Photo
             </motion.button>
@@ -184,7 +184,7 @@ export function Settings() {
             value={profileData.firstName}
             onChange={(e) => setProfileData({ ...profileData, firstName: e.target.value })}
             disabled={!isEditing}
-            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition-all"
+            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 disabled:bg-gray-50 disabled:text-gray-500 transition-all"
           />
         </div>
 
@@ -197,7 +197,7 @@ export function Settings() {
             value={profileData.lastName}
             onChange={(e) => setProfileData({ ...profileData, lastName: e.target.value })}
             disabled={!isEditing}
-            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition-all"
+            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 disabled:bg-gray-50 disabled:text-gray-500 transition-all"
           />
         </div>
 
@@ -209,7 +209,7 @@ export function Settings() {
             type="email"
             value={profileData.email}
             disabled={true} // Usually email is uneditable or requires a different process
-            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition-all cursor-not-allowed"
+            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 disabled:bg-gray-50 disabled:text-gray-500 transition-all cursor-not-allowed"
           />
         </div>
 
@@ -222,7 +222,7 @@ export function Settings() {
             value={profileData.phone}
             onChange={(e) => setProfileData({ ...profileData, phone: e.target.value })}
             disabled={!isEditing}
-            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition-all"
+            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 disabled:bg-gray-50 disabled:text-gray-500 transition-all"
           />
         </div>
       </div>
@@ -240,7 +240,7 @@ export function Settings() {
         {/* Email Notifications */}
         <div className="p-6 bg-white border border-gray-200 rounded-2xl">
           <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-            <Email className="text-blue-600" />
+            <Email className="text-violet-600" />
             Email Notifications
           </h3>
           <div className="space-y-3">
@@ -250,7 +250,7 @@ export function Settings() {
                 type="checkbox"
                 checked={notifications.emailBookings}
                 onChange={(e) => setNotifications({ ...notifications, emailBookings: e.target.checked })}
-                className="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                className="w-5 h-5 text-violet-600 rounded focus:ring-2 focus:ring-violet-500"
               />
             </label>
             <label className="flex items-center justify-between p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
@@ -259,7 +259,7 @@ export function Settings() {
                 type="checkbox"
                 checked={notifications.emailMarketing}
                 onChange={(e) => setNotifications({ ...notifications, emailMarketing: e.target.checked })}
-                className="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                className="w-5 h-5 text-violet-600 rounded focus:ring-2 focus:ring-violet-500"
               />
             </label>
           </div>
@@ -325,7 +325,7 @@ export function Settings() {
       {/* Change Password */}
       <div className="p-6 bg-white border border-gray-200 rounded-2xl">
         <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <Lock className="text-blue-600" />
+          <Lock className="text-violet-600" />
           Change Password
         </h3>
         <div className="space-y-4">
@@ -337,7 +337,7 @@ export function Settings() {
                 value={passwordData.currentPassword}
                 onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
                 placeholder="Enter current password"
-                className="w-full px-4 py-3 pr-12 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                className="w-full px-4 py-3 pr-12 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all"
               />
               <button
                 onClick={() => setShowPassword(!showPassword)}
@@ -354,7 +354,7 @@ export function Settings() {
               value={passwordData.newPassword}
               onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
               placeholder="Enter new password"
-              className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+              className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all"
             />
           </div>
           <div>
@@ -364,7 +364,7 @@ export function Settings() {
               value={passwordData.confirmPassword}
               onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
               placeholder="Confirm new password"
-              className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+              className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all"
             />
           </div>
           <motion.button
@@ -372,7 +372,7 @@ export function Settings() {
             onClick={handleChangePassword}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl shadow-lg font-medium hover:shadow-xl transition-all disabled:opacity-50"
+            className="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-xl shadow-lg font-medium hover:shadow-xl transition-all disabled:opacity-50"
           >
             {loading ? 'Updating...' : 'Update Password'}
           </motion.button>
@@ -421,7 +421,7 @@ export function Settings() {
                   onClick={() => setActiveSection(section.id as any)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${
                     isActive
-                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-lg'
                       : 'text-gray-600 hover:bg-gray-50'
                   }`}
                 >

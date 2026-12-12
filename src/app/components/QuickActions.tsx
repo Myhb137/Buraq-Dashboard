@@ -64,7 +64,7 @@ export function QuickActions({ onCreateOffer }: QuickActionsProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.7 }}
-      className="relative bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-8 shadow-2xl shadow-blue-600/30 overflow-hidden"
+      className="relative bg-gradient-to-br from-violet-600 to-purple-700 rounded-2xl p-8 shadow-2xl shadow-violet-600/30 overflow-hidden"
       dir={isRTL ? 'rtl' : 'ltr'}
     >
       {/* Decorative Icon */}
@@ -77,7 +77,7 @@ export function QuickActions({ onCreateOffer }: QuickActionsProps) {
       <div className="relative z-10">
         <div className={`mb-8 ${isRTL ? 'text-right' : 'text-left'}`}>
           <h3 className="text-3xl font-bold text-white mb-2">{heading}</h3>
-          <p className="text-blue-100">{subheading}</p>
+          <p className="text-violet-100">{subheading}</p>
         </div>
 
         {/* Action Cards Grid */}
@@ -99,7 +99,7 @@ export function QuickActions({ onCreateOffer }: QuickActionsProps) {
                   <Icon className="text-white text-2xl" />
                 </div>
                 <h4 className="font-bold text-white mb-1">{action.title}</h4>
-                <p className="text-sm text-blue-100">{action.subtitle}</p>
+                <p className="text-sm text-violet-100">{action.subtitle}</p>
               </motion.button>
             );
           })}

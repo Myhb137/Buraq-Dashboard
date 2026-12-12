@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle, Pending, Cancel, MoreVert } from '@mui/icons-material';
+import { CheckCircle, Pending, Cancel } from '@mui/icons-material';
 import { useLanguage } from '../context/LanguageContext';
 import { useBookings } from '../context/useBookings';
 
@@ -14,12 +14,12 @@ const getStatusConfig = (tBookings: any) => ({
 });
 
 const gradients = [
-  'from-blue-600 to-indigo-600',
+  'from-violet-600 to-purple-600',
   'from-purple-500 to-pink-600',
   'from-emerald-500 to-teal-600',
   'from-orange-400 to-red-500',
   'from-pink-500 to-rose-600',
-  'from-indigo-600 to-purple-600',
+  'from-purple-600 to-purple-600',
 ];
 
 export function RecentBookings() {
@@ -29,9 +29,13 @@ export function RecentBookings() {
   const getPaymentStatusColor = (status: string) => {
     switch (status) {
       case 'paid':
-        return 'bg-blue-50 text-blue-600 border-blue-100';
+        return 'bg-violet-50 text-violet-600 border-violet-100';
+      case 'under_review':
+        return 'bg-amber-50 text-amber-700 border-amber-200';
       case 'pending':
         return 'bg-yellow-50 text-yellow-600 border-yellow-100';
+      case 'failed':
+        return 'bg-red-50 text-red-600 border-red-100';
       case 'refunded':
         return 'bg-purple-50 text-purple-600 border-purple-100';
       default:
@@ -52,7 +56,7 @@ export function RecentBookings() {
       <div className="space-y-2">
         {isLoading && bookings.length === 0 ? (
           <div className="flex justify-center py-10">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-600"></div>
           </div>
         ) : bookings.length === 0 ? (
           <div className="text-center py-10 text-gray-500">{t.overview.noRecentBookings}</div>
@@ -69,8 +73,7 @@ export function RecentBookings() {
                 initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 + index * 0.05 }}
-                whileHover={{ backgroundColor: 'rgb(249 250 251)' }}
-                className={`flex items-center gap-4 p-4 rounded-xl transition-colors cursor-pointer group ${isRTL ? 'flex-row-reverse' : ''}`}
+                className={`flex items-center gap-4 p-4 rounded-xl ${isRTL ? 'flex-row-reverse' : ''}`}
               >
                 {/* Avatar */}
                 <div
@@ -109,14 +112,6 @@ export function RecentBookings() {
                   );
                 })()}
 
-                {/* Actions Menu */}
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="opacity-0 group-hover:opacity-100 p-2 hover:bg-gray-200 rounded-lg transition-all"
-                >
-                  <MoreVert className="text-gray-600 text-xl" />
-                </motion.button>
               </motion.div>
             );
           })
